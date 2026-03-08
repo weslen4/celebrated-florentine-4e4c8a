@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brutal Burger - Os Hambúrgueres Mais Brutais da Cidade</title>
+    <meta name="description" content="Hambúrgueres artesanais com sabor intenso. Peça online com entrega rápida!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========================================
+           RESET E VARIÁVEIS
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --preto: #0a0a0a;
+            --preto-claro: #1a1a1a;
+            --vermelho: #c0392b;
+            --vermelho-hover: #a02919;
+            --laranja: #e67e22;
+            --amarelo: #f39c12;
+            --branco: #ffffff;
+            --cinza: #cccccc;
+            --cinza-escuro: #666666;
+            --verde-whats: #25D366;
+            
+            --font-titulo: 'Anton', sans-serif;
+            --font-subtitulo: 'Oswald', sans-serif;
+            --font-texto: 'Roboto', sans-serif;
+            
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 8px 30px rgba(230, 126, 34, 0.4);
+        }
+
+        body {
+            font-family: var(--font-texto);
+            background-color: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-texto);
+        }
+
+        /* ========================================
+           HEADER
+        ======================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(10, 10, 10, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--laranja);
+            box-shadow: 0 2px 20px rgba(230, 126, 34, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.99);
+            border-bottom-color: var(--vermelho);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(230, 126, 34, 0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            font-family: var(--font-subtitulo);
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--laranja), var(--vermelho));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--laranja);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--laranja);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            color: var(--vermelho);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--vermelho);
+            color: var(--branco);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border: 2px solid var(--preto);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--laranja);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* ========================================
+           HERO BANNER
+        ======================================== */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.8) 0%, rgba(230, 126, 34, 0.6) 50%, rgba(10, 10, 10, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(230, 126, 34, 0.2) 0%, transparent 50%);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-titulo);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--branco), var(--amarelo), var(--laranja));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(230, 126, 34, 0.5);
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-subtitulo);
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-bottom: 2.5rem;
+            color: var(--cinza);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--vermelho), var(--laranja));
+            color: var(--branco);
+            font-family: var(--font-subtitulo);
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-hero:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(230, 126, 34, 0.6);
+        }
+
+        /* ========================================
+           SEÇÕES GERAIS
+        ======================================== */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-titulo);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--laranja), var(--vermelho));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--laranja), var(--vermelho));
+            margin: 1rem auto 3rem;
+            border-radius: 2px;
+        }
+
+        /* ========================================
+           LANCHES
+        ======================================== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, var(--preto-claro), #151515);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--laranja);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--vermelho), var(--laranja));
+            color: var(--branco);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-family: var(--font-subtitulo);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--laranja);
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: var(--cinza);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .product-price {
+            font-family: var(--font-subtitulo);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--amarelo);
+        }
+
+        .btn-add-cart {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--laranja), var(--vermelho));
+            color: var(--branco);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-add-cart:hover {
+            background: linear-gradient(135deg, var(--vermelho), var(--vermelho-hover));
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(230, 126, 34, 0.5);
+        }
+
+        /* ========================================
+           BEBIDAS
+        ======================================== */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: var(--preto-claro);
+            color: var(--cinza);
+            border: 2px solid var(--cinza-escuro);
+            border-radius: 30px;
+            font-family: var(--font-subtitulo);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: linear-gradient(135deg, var(--laranja), var(--vermelho));
+            color: var(--branco);
+            border-color: var(--laranja);
+            transform: translateY(-3px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .drink-card {
+            background: var(--preto-claro);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid #222;
+            transition: all 0.3s ease;
+        }
+
+        .drink-card:hover {
+            border-color: var(--laranja);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.3);
+        }
+
+        .drink-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--laranja);
+        }
+
+        .drink-name {
+            font-family: var(--font-subtitulo);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--branco);
+        }
+
+        .drink-price {
+            font-size: 1.5rem;
+            color: var(--amarelo);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* ========================================
+           COMBOS
+        ======================================== */
+        .combo-card {
+            background: linear-gradient(135deg, #1a1a1a, #252525);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid var(--laranja);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .combo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230, 126, 34, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .combo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(230, 126, 34, 0.4);
+        }
+
+        .combo-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--vermelho);
+            color: var(--branco);
+            padding: 0.5rem 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .combo-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .combo-name {
+            font-family: var(--font-subtitulo);
+            font-size: 2rem;
+            color: var(--laranja);
+            margin-bottom: 1rem;
+        }
+
+        .combo-items {
+            color: var(--cinza);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .combo-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .combo-price {
+            font-size: 2.5rem;
+            color: var(--amarelo);
+            font-weight: 700;
+        }
+
+        /* ========================================
+           PROMOÇÕES
+        ======================================== */
+        #promocoes {
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.1), rgba(230, 126, 34, 0.1));
+            border-radius: 30px;
+            border: 2px solid var(--vermelho);
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .promo-card {
+            background: var(--preto-claro);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--laranja);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-card::before {
+            content: '🔥';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .promo-day {
+            font-family: var(--font-subtitulo);
+            font-size: 1.5rem;
+            color: var(--laranja);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .promo-description {
+            font-size: 1.1rem;
+            color: var(--branco);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: rgba(230, 126, 34, 0.2);
+            border-radius: 10px;
+            font-weight: bold;
+            color: var(--amarelo);
+        }
+
+        /* ========================================
+           CARRINHO SIDEBAR
+        ======================================== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            max-width: 100%;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 3px solid var(--laranja);
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--vermelho), var(--laranja));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-family: var(--font-subtitulo);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        .cart-close {
+            background: none;
+            color: var(--branco);
+            font-size: 2rem;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            background: #222;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .cart-item:hover {
+            border-color: var(--laranja);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            color: var(--laranja);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--amarelo);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            background: var(--laranja);
+            color: var(--branco);
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--vermelho);
+            transform: scale(1.1);
+        }
+
+        .qty-display {
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .remove-item {
+            background: var(--vermelho);
+            color: var(--branco);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .remove-item:hover {
+            background: #8b1a0f;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--cinza);
+        }
+
+        .cart-empty i {
+            font-size: 4rem;
+            color: var(--cinza-escuro);
+            margin-bottom: 1rem;
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            background: #151515;
+            border-top: 2px solid var(--laranja);
+        }
+
+        .cart-observations {
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-observations label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--cinza);
+        }
+
+        .cart-observations textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #222;
+            border: 2px solid #333;
+            border-radius: 8px;
+            color: var(--branco);
+            font-family: var(--font-texto);
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .cart-observations textarea:focus {
+            outline: none;
+            border-color: var(--laranja);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cart-total span:last-child {
+            color: var(--amarelo);
+            font-size: 2rem;
+        }
+
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-checkout,
+        .btn-whatsapp {
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, var(--laranja), var(--vermelho));
+            color: var(--branco);
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: var(--verde-whats);
+            color: var(--branco);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ea952;
+            transform: translateY(-3px);
+        }
+
+        /* ========================================
+           MODAL CHECKOUT
+        ======================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--laranja);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--vermelho), var(--laranja));
+            border-radius: 18px 18px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-subtitulo);
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        .modal-close {
+            background: none;
+            color: var(--branco);
+            font-size: 2rem;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--cinza);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: #222;
+            border: 2px solid #333;
+            border-radius: 8px;
+            color: var(--branco);
+            font-family: var(--font-texto);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--laranja);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            background: #222;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .payment-option:hover,
+        .payment-option.active {
+            border-color: var(--laranja);
+            background: rgba(230, 126, 34, 0.1);
+        }
+
+        .payment-option input[type="radio"] {
+            width: auto;
+            accent-color: var(--laranja);
+        }
+
+        .payment-option i {
+            font-size: 2rem;
+            color: var(--laranja);
+        }
+
+        .payment-details {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background: rgba(230, 126, 34, 0.05);
+            border-radius: 10px;
+            border: 2px solid var(--laranja);
+        }
+
+        .payment-details.active {
+            display: block;
+        }
+
+        .qr-code-container {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .qr-code-container img {
+            max-width: 250px;
+            margin: 1rem auto;
+            border: 4px solid var(--branco);
+            border-radius: 10px;
+        }
+
+        .pix-key {
+            background: #222;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: monospace;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            background: var(--laranja);
+            color: var(--branco);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            background: var(--vermelho);
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+
+        .card-icons i {
+            font-size: 2.5rem;
+            color: var(--cinza);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--laranja), var(--vermelho));
+            color: var(--branco);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 10px;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.5);
+        }
+
+        /* ========================================
+           WHATSAPP BOTÃO FLUTUANTE
+        ======================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1500;
+            background: var(--verde-whats);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #1ea952;
+        }
+
+        .whatsapp-float i {
+            font-size: 2rem;
+            color: var(--branco);
+        }
+
+        /* ========================================
+           RODAPÉ
+        ======================================== */
+        footer {
+            background: linear-gradient(180deg, var(--preto) 0%, var(--preto-claro) 100%);
+            border-top: 3px solid var(--laranja);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 80px;
+            width: auto;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 0 15px rgba(230, 126, 34, 0.5));
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            font-family: var(--font-subtitulo);
+            color: var(--laranja);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+        }
+
+        .footer-section p {
+            color: var(--cinza);
+            line-height: 1.8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section i {
+            color: var(--laranja);
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--preto);
+            border: 2px solid var(--laranja);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--laranja);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--laranja);
+            color: var(--branco);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            color: var(--cinza-escuro);
+            font-size: 0.9rem;
+        }
+
+        /* ========================================
+           TOAST NOTIFICATION
+        ======================================== */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: -400px;
+            background: linear-gradient(135deg, var(--laranja), var(--vermelho));
+            color: var(--branco);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            transition: right 0.5s ease;
+        }
+
+        .toast.show {
+            right: 30px;
+        }
+
+        .toast i {
+            font-size: 1.5rem;
+        }
+
+        /* ========================================
+           RESPONSIVIDADE
+        ======================================== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: linear-gradient(180deg, var(--preto-claro), var(--preto));
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 2rem;
+                transition: left 0.4s ease;
+                border-right: 3px solid var(--laranja);
+                align-items: flex-start;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            .hero {
+                margin-top: 70px;
+                height: 70vh;
+                min-height: 500px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .footer-info {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-section p {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .modal-content {
+                max-height: 85vh;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Scrollbar customizado */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--preto);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--laranja), var(--vermelho));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--vermelho);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+    <header id="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="https://www.genspark.ai/api/files/s/Un8Bf0u3" alt="Brutal Burger Logo" class="logo">
+            </div>
+            
+            <nav id="nav">
+                <a href="#inicio" onclick="scrollToSection(event, 'inicio')">Início</a>
+                <a href="#lanches" onclick="scrollToSection(event, 'lanches')">Lanches</a>
+                <a href="#bebidas" onclick="scrollToSection(event, 'bebidas')">Bebidas</a>
+                <a href="#combos" onclick="scrollToSection(event, 'combos')">Combos</a>
+                <a href="#promocoes" onclick="scrollToSection(event, 'promocoes')">Promoções</a>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </nav>
+
+            <div class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================
+         HERO BANNER
+    ======================================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>OS HAMBÚRGUERES MAIS BRUTAIS DA CIDADE</h1>
+            <p class="hero-subtitle">Carne artesanal · Sabor intenso · Experiência única</p>
+            <a href="#lanches" onclick="scrollToSection(event, 'lanches')" class="btn-hero">
+                🔥 PEÇA AGORA
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         LANCHES
+    ======================================== -->
+    <section id="lanches">
+        <h2 class="section-title">Nossos Lanches</h2>
+        
+        <div class="products-grid">
+            <!-- Produto 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Brutal Burger" class="product-image">
+                <span class="product-badge">MAIS PEDIDO</span>
+                <div class="product-info">
+                    <h3 class="product-name">Brutal Burger</h3>
+                    <p class="product-description">
+                        Pão brioche, blend 180g, cheddar artesanal, bacon crocante, alface, tomate e molho da casa.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 32,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Brutal Burger', 32.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" alt="Monster Smash" class="product-image">
+                <span class="product-badge">HOT 🔥</span>
+                <div class="product-info">
+                    <h3 class="product-name">Monster Smash</h3>
+                    <p class="product-description">
+                        Dois smash burgers 120g, queijo americano duplo, picles, cebola caramelizada e molho especial.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 38,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Monster Smash', 38.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&q=80" alt="Inferno Burger" class="product-image">
+                <span class="product-badge">PICANTE 🌶️</span>
+                <div class="product-info">
+                    <h3 class="product-name">Inferno Burger</h3>
+                    <p class="product-description">
+                        Pão pretzel, blend apimentado 180g, jalapeños, queijo pepper jack, crispy onion e molho sriracha.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 36,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Inferno Burger', 36.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&q=80" alt="Gold Burger" class="product-image">
+                <span class="product-badge">PREMIUM</span>
+                <div class="product-info">
+                    <h3 class="product-name">Gold Burger</h3>
+                    <p class="product-description">
+                        Pão brioche gold, blend wagyu 200g, brie derretido, rúcula, tomate seco e geleia de pimenta.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 42,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Gold Burger', 42.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 5 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&q=80" alt="BBQ Brutal" class="product-image">
+                <span class="product-badge">NOVO</span>
+                <div class="product-info">
+                    <h3 class="product-name">BBQ Brutal</h3>
+                    <p class="product-description">
+                        Pão de batata, blend 180g, onion rings, queijo cheddar, bacon, molho barbecue defumado.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 35,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('BBQ Brutal', 35.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 6 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?w=400&q=80" alt="Veggie Power" class="product-image">
+                <span class="product-badge">VEGANO 🌱</span>
+                <div class="product-info">
+                    <h3 class="product-name">Veggie Power</h3>
+                    <p class="product-description">
+                        Pão integral, burger de grão-de-bico, queijo vegano, alface, tomate, pepino e molho tahine.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">R$ 29,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Veggie Power', 29.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         BEBIDAS
+    ======================================== -->
+    <section id="bebidas">
+        <h2 class="section-title">Bebidas</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('refrigerantes')">
+                <i class="fas fa-wine-bottle"></i> Refrigerantes
+            </button>
+            <button class="tab-btn" onclick="switchTab('sucos')">
+                <i class="fas fa-glass-whiskey"></i> Sucos Naturais
+            </button>
+            <button class="tab-btn" onclick="switchTab('milkshakes')">
+                <i class="fas fa-ice-cream"></i> Milk-shakes
+            </button>
+        </div>
+
+        <!-- Tab Refrigerantes -->
+        <div id="refrigerantes" class="tab-content active">
+            <div class="drink-card">
+                <div class="drink-icon">🥤</div>
+                <h4 class="drink-name">Coca-Cola Lata</h4>
+                <p class="drink-price">R$ 6,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Coca-Cola Lata', 6.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🥤</div>
+                <h4 class="drink-name">Pepsi Lata</h4>
+                <p class="drink-price">R$ 5,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Pepsi Lata', 5.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🥤</div>
+                <h4 class="drink-name">Guaraná Antarctica</h4>
+                <p class="drink-price">R$ 5,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Guaraná Antarctica', 5.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🥤</div>
+                <h4 class="drink-name">Schweppes</h4>
+                <p class="drink-price">R$ 6,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Schweppes', 6.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Sucos -->
+        <div id="sucos" class="tab-content">
+            <div class="drink-card">
+                <div class="drink-icon">🍊</div>
+                <h4 class="drink-name">Suco de Laranja</h4>
+                <p class="drink-price">R$ 9,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Suco de Laranja', 9.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🥭</div>
+                <h4 class="drink-name">Suco de Manga</h4>
+                <p class="drink-price">R$ 9,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Suco de Manga', 9.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🍋</div>
+                <h4 class="drink-name">Suco de Maracujá</h4>
+                <p class="drink-price">R$ 10,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Suco de Maracujá', 10.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🍍</div>
+                <h4 class="drink-name">Abacaxi com Hortelã</h4>
+                <p class="drink-price">R$ 10,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Abacaxi com Hortelã', 10.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Milkshakes -->
+        <div id="milkshakes" class="tab-content">
+            <div class="drink-card">
+                <div class="drink-icon">🍫</div>
+                <h4 class="drink-name">Chocolate Belga</h4>
+                <p class="drink-price">R$ 18,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Milk-shake Chocolate', 18.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🍓</div>
+                <h4 class="drink-name">Morango</h4>
+                <p class="drink-price">R$ 18,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Milk-shake Morango', 18.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🥛</div>
+                <h4 class="drink-name">Ovomaltine</h4>
+                <p class="drink-price">R$ 20,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Milk-shake Ovomaltine', 20.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+
+            <div class="drink-card">
+                <div class="drink-icon">🍫</div>
+                <h4 class="drink-name">Nutella</h4>
+                <p class="drink-price">R$ 22,00</p>
+                <button class="btn-add-cart" onclick="addToCart('Milk-shake Nutella', 22.00)">
+                    <i class="fas fa-cart-plus"></i> Adicionar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         COMBOS
+    ======================================== -->
+    <section id="combos">
+        <h2 class="section-title">Combos Brutais</h2>
+        
+        <div class="products-grid">
+            <!-- Combo 1 -->
+            <div class="combo-card">
+                <span class="combo-badge">ECONOMIZE 15%</span>
+                <div class="combo-content">
+                    <h3 class="combo-name">🔥 Combo Brutal</h3>
+                    <p class="combo-items">
+                        • Brutal Burger<br>
+                        • Batata Frita P<br>
+                        • Refrigerante Lata
+                    </p>
+                    <div class="combo-footer">
+                        <span class="combo-price">R$ 49,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Combo Brutal', 49.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo 2 -->
+            <div class="combo-card">
+                <span class="combo-badge">ECONOMIZE 18%</span>
+                <div class="combo-content">
+                    <h3 class="combo-name">👹 Combo Monster</h3>
+                    <p class="combo-items">
+                        • Monster Smash<br>
+                        • Batata Frita G<br>
+                        • Milk-shake
+                    </p>
+                    <div class="combo-footer">
+                        <span class="combo-price">R$ 58,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Combo Monster', 58.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo 3 -->
+            <div class="combo-card">
+                <span class="combo-badge">ECONOMIZE 20%</span>
+                <div class="combo-content">
+                    <h3 class="combo-name">👨‍👩‍👧‍👦 Combo Família</h3>
+                    <p class="combo-items">
+                        • 2 Brutais<br>
+                        • 2 Batatas G<br>
+                        • 4 Refrigerantes
+                    </p>
+                    <div class="combo-footer">
+                        <span class="combo-price">R$ 119,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Combo Família', 119.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo 4 -->
+            <div class="combo-card">
+                <span class="combo-badge">ECONOMIZE 15%</span>
+                <div class="combo-content">
+                    <h3 class="combo-name">⭐ Combo Premium</h3>
+                    <p class="combo-items">
+                        • Gold Burger<br>
+                        • Onion Rings<br>
+                        • Suco Natural
+                    </p>
+                    <div class="combo-footer">
+                        <span class="combo-price">R$ 69,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Combo Premium', 69.90)">
+                            <i class="fas fa-cart-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         PROMOÇÕES
+    ======================================== -->
+    <section id="promocoes">
+        <h2 class="section-title">🔥 Promoções da Semana</h2>
+        
+        <div class="promo-grid">
+            <!-- Promo 1 -->
+            <div class="promo-card">
+                <h3 class="promo-day">Segunda-feira</h3>
+                <p class="promo-description">
+                    Combo Brutal por apenas<br>
+                    <strong style="color: var(--amarelo); font-size: 1.5rem;">R$ 39,90</strong>
+                </p>
+                <div class="countdown" id="countdown-seg"></div>
+            </div>
+
+            <!-- Promo 2 -->
+            <div class="promo-card">
+                <h3 class="promo-day">Quarta-feira</h3>
+                <p class="promo-description">
+                    Milk-shake <strong>GRÁTIS</strong><br>
+                    em compras acima de R$ 50
+                </p>
+                <div class="countdown" id="countdown-qua"></div>
+            </div>
+
+            <!-- Promo 3 -->
+            <div class="promo-card">
+                <h3 class="promo-day">Sexta-feira</h3>
+                <p class="promo-description">
+                    <strong style="color: var(--amarelo);">2 Brutais</strong> pelo preço de 1<br>
+                    Das 18h às 20h
+                </p>
+                <div class="countdown" id="countdown-sex"></div>
+            </div>
+
+            <!-- Promo 4 -->
+            <div class="promo-card">
+                <h3 class="promo-day">Final de Semana</h3>
+                <p class="promo-description">
+                    Batata Frita G por<br>
+                    <strong style="color: var(--amarelo); font-size: 1.5rem;">R$ 9,90</strong>
+                </p>
+                <div class="countdown" id="countdown-fds"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CARRINHO SIDEBAR
+    ======================================== -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>🛒 Meu Carrinho</h2>
+            <button class="cart-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-observations">
+                <label for="cart-obs">Observações:</label>
+                <textarea id="cart-obs" placeholder="Ex: Sem cebola, ponto da carne..."></textarea>
+            </div>
+
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+
+            <div class="cart-actions">
+                <button class="btn-checkout" onclick="openCheckout()">
+                    <i class="fas fa-credit-card"></i> Finalizar Pedido
+                </button>
+                <button class="btn-whatsapp" onclick="sendWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL CHECKOUT
+    ======================================== -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💳 Finalizar Pedido</h2>
+                <button class="modal-close" onclick="closeCheckout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="checkout-form" onsubmit="submitOrder(event)">
+                    <!-- Dados Pessoais -->
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" required placeholder="Digite seu nome">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">WhatsApp *</label>
+                        <input type="tel" id="telefone" required placeholder="(11) 99999-9999">
+                    </div>
+
+                    <!-- Endereço -->
+                    <h3 style="margin: 2rem 0 1rem; color: var(--laranja);">📍 Endereço de Entrega</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cep">CEP *</label>
+                            <input type="text" id="cep" required placeholder="00000-000">
+                        </div>
+                        <div class="form-group">
+                            <label for="numero">Número *</label>
+                            <input type="text" id="numero" required placeholder="123">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rua">Rua *</label>
+                        <input type="text" id="rua" required placeholder="Digite o nome da rua">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bairro">Bairro *</label>
+                            <input type="text" id="bairro" required placeholder="Digite o bairro">
+                        </div>
+                        <div class="form-group">
+                            <label for="cidade">Cidade *</label>
+                            <input type="text" id="cidade" required value="São Paulo" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="complemento">Complemento</label>
+                        <input type="text" id="complemento" placeholder="Apto, bloco, etc.">
+                    </div>
+
+                    <!-- Método de Pagamento -->
+                    <h3 style="margin: 2rem 0 1rem; color: var(--laranja);">💰 Método de Pagamento</h3>
+                    
+                    <div class="payment-methods">
+                        <!-- PIX -->
+                        <label class="payment-option" onclick="selectPayment('pix')">
+                            <input type="radio" name="payment" value="pix" required>
+                            <i class="fas fa-qrcode"></i>
+                            <div>
+                                <strong>PIX</strong><br>
+                                <small>Pagamento instantâneo</small>
+                            </div>
+                        </label>
+                        <div class="payment-details" id="pix-details">
+                            <div class="qr-code-container">
+                                <h4>Escaneie o QR Code</h4>
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=00020126580014br.gov.bcb.pix0136brutalburgerpix@gmail.com5204000053039865802BR5913BrutalBurger6008SaoPaulo62070503***63041234" alt="QR Code PIX">
+                                <p style="color: var(--cinza); margin-top: 1rem;">
+                                    Ou use a chave PIX:
+                                </p>
+                                <div class="pix-key">brutalburgerpix@gmail.com</div>
+                                <button type="button" class="btn-copy" onclick="copyPixKey()">
+                                    <i class="fas fa-copy"></i> Copiar Chave
+                                </button>
+                                <p style="color: var(--amarelo); margin-top: 1rem; font-size: 0.9rem;">
+                                    ⚠️ Após o pagamento, envie o comprovante pelo WhatsApp
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cartão -->
+                        <label class="payment-option" onclick="selectPayment('cartao')">
+                            <input type="radio" name="payment" value="cartao" required>
+                            <i class="fas fa-credit-card"></i>
+                            <div>
+                                <strong>Cartão de Crédito/Débito</strong><br>
+                                <small>Visa, Master, Elo, Amex</small>
+                            </div>
+                        </label>
+                        <div class="payment-details" id="cartao-details">
+                            <div class="card-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-number">Número do Cartão</label>
+                                <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-name">Nome no Cartão</label>
+                                <input type="text" id="card-name" placeholder="Como está no cartão">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-expiry">Validade</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                            <p style="color: var(--cinza); font-size: 0.9rem; margin-top: 1rem;">
+                                💡 <em>Para produção, integre com Stripe ou Mercado Pago</em>
+                            </p>
+                        </div>
+
+                        <!-- Dinheiro -->
+                        <label class="payment-option" onclick="selectPayment('dinheiro')">
+                            <input type="radio" name="payment" value="dinheiro" required>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>
+                                <strong>Dinheiro na Entrega</strong><br>
+                                <small>Pague ao receber</small>
+                            </div>
+                        </label>
+                        <div class="payment-details" id="dinheiro-details">
+                            <div class="form-group">
+                                <label for="troco">Troco para quanto?</label>
+                                <input type="text" id="troco" placeholder="R$ 100,00">
+                            </div>
+                            <p style="color: var(--cinza); margin-top: 1rem;">
+                                Valor do pedido: <strong id="order-total-display" style="color: var(--amarelo);">R$ 0,00</strong>
+                            </p>
+                            <p style="color: var(--cinza);" id="troco-display"></p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-check-circle"></i> Confirmar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         BOTÃO FLUTUANTE WHATSAPP
+    ======================================== -->
+    <div class="whatsapp-float" onclick="sendWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- ========================================
+         TOAST NOTIFICATION
+    ======================================== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Item adicionado ao carrinho!</span>
+    </div>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer>
+        <img src="https://www.genspark.ai/api/files/s/Un8Bf0u3" alt="Brutal Burger Logo" class="footer-logo">
+        
+        <div class="footer-info">
+            <div class="footer-section">
+                <h3>📍 Localização</h3>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Rua das Chamas, 666<br>
+                    Vila Brutal, São Paulo - SP
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>⏰ Horário</h3>
+                <p><i class="fas fa-clock"></i> Seg-Qui: 18h - 23h</p>
+                <p><i class="fas fa-clock"></i> Sex-Dom: 18h - 00h</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📱 Contato</h3>
+                <p><i class="fab fa-whatsapp"></i> (11) 9 9999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@brutalburger.com</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/brutalburger" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com/brutalburger" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com/brutalburger" target="_blank" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Brutal Burger. Todos os direitos reservados.</p>
+            <p style="margin-top: 0.5rem;">Desenvolvido com 🔥 e paixão por hambúrgueres</p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ========================================
+        // VARIÁVEIS GLOBAIS
+        // ========================================
+        let cart = [];
+        const WHATSAPP_NUMBER = '5511999999999';
+
+        // ========================================
+        // CARRINHO DE COMPRAS
+        // ========================================
+        function addToCart(name, price) {
+            // Verifica se o item já está no carrinho
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showToast(`${name} adicionado ao carrinho!`);
+            
+            // Salvar no localStorage
+            localStorage.setItem('brutalBurgerCart', JSON.stringify(cart));
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+            localStorage.setItem('brutalBurgerCart', JSON.stringify(cart));
+            showToast('Item removido do carrinho');
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+                return;
+            }
+            
+            updateCart();
+            localStorage.setItem('brutalBurgerCart', JSON.stringify(cart));
+        }
+
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            // Atualizar contador
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            
+            // Atualizar total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            
+            // Atualizar itens
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Seu carrinho está vazio</p>
+                    </div>
+                `;
+            } else {
+                cartItemsContainer.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="qty-display">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.toggle('active');
+        }
+
+        // ========================================
+        // CHECKOUT
+        // ========================================
+        function openCheckout() {
+            if (cart.length === 0) {
+                showToast('Adicione itens ao carrinho primeiro!');
+                return;
+            }
+            
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('active');
+            
+            // Atualizar valor total no checkout
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderTotalDisplay = document.getElementById('order-total-display');
+            if (orderTotalDisplay) {
+                orderTotalDisplay.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            }
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('active');
+        }
+
+        function selectPayment(method) {
+            // Remove active de todos
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            document.querySelectorAll('.payment-details').forEach(det => {
+                det.classList.remove('active');
+            });
+            
+            // Ativa o selecionado
+            const selectedOption = document.querySelector(`input[value="${method}"]`).closest('.payment-option');
+            selectedOption.classList.add('active');
+            
+            const detailsId = method + '-details';
+            document.getElementById(detailsId).classList.add('active');
+        }
+
+        function copyPixKey() {
+            const pixKey = 'brutalburgerpix@gmail.com';
+            navigator.clipboard.writeText(pixKey).then(() => {
+                showToast('Chave PIX copiada!');
+            });
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const telefone = document.getElementById('telefone').value;
+            const rua = document.getElementById('rua').value;
+            const numero = document.getElementById('numero').value;
+            const bairro = document.getElementById('bairro').value;
+            const complemento = document.getElementById('complemento').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            
+            // Validações básicas
+            if (!nome || !telefone || !rua || !numero || !bairro) {
+                showToast('Preencha todos os campos obrigatórios!');
+                return;
+            }
+            
+            // Mensagem de sucesso
+            showToast('Pedido confirmado! Você receberá a confirmação em breve.');
+            
+            // Limpar carrinho e fechar modais
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                localStorage.removeItem('brutalBurgerCart');
+                closeCheckout();
+                toggleCart();
+                
+                // Resetar formulário
+                document.getElementById('checkout-form').reset();
+            }, 2000);
+        }
+
+        // Calcular troco
+        document.getElementById('troco')?.addEventListener('input', function(e) {
+            const trocoValue = parseFloat(e.target.value.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const troco = trocoValue - total;
+            
+            const trocoDisplay = document.getElementById('troco-display');
+            if (troco > 0) {
+                trocoDisplay.textContent = `Troco: R$ ${troco.toFixed(2).replace('.', ',')}`;
+                trocoDisplay.style.color = 'var(--amarelo)';
+            } else if (trocoValue > 0) {
+                trocoDisplay.textContent = 'Valor insuficiente para o troco';
+                trocoDisplay.style.color = 'var(--vermelho)';
+            } else {
+                trocoDisplay.textContent = '';
+            }
+        });
+
+        // ========================================
+        // WHATSAPP
+        // ========================================
+        function sendWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Adicione itens ao carrinho primeiro!');
+                return;
+            }
+            
+            const observations = document.getElementById('cart-obs').value;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let message = '*🔥 PEDIDO BRUTAL BURGER*%0A%0A';
+            
+            cart.forEach(item => {
+                message += `*${item.quantity}x* ${item.name}%0A`;
+                message += `R$ ${item.price.toFixed(2).replace('.', ',')} cada%0A%0A`;
+            });
+            
+            message += `*TOTAL: R$ ${total.toFixed(2).replace('.', ',')}*%0A%0A`;
+            
+            if (observations) {
+                message += `*Observações:*%0A${encodeURIComponent(observations)}%0A%0A`;
+            }
+            
+            message += '_Aguardando confirmação do endereço de entrega..._';
+            
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ========================================
+        // TABS BEBIDAS
+        // ========================================
+        function switchTab(tabName) {
+            // Remove active de todos os botões e conteúdos
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Ativa o tab selecionado
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // ========================================
+        // TOAST NOTIFICATION
+        // ========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ========================================
+        // MENU MOBILE
+        // ========================================
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            const menuToggle = document.getElementById('menu-toggle');
+            
+            nav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        // ========================================
+        // SCROLL SUAVE
+        // ========================================
+        function scrollToSection(event, sectionId) {
+            event.preventDefault();
+            
+            // Fechar menu mobile se estiver aberto
+            const nav = document.getElementById('nav');
+            const menuToggle = document.getElementById('menu-toggle');
+            nav.classList.remove('active');
+            menuToggle.classList.remove('active');
+            
+            // Scroll suave
+            const section = sectionId === 'inicio' 
+                ? document.querySelector('.hero') 
+                : document.getElementById(sectionId);
+            
+            if (section) {
+                const headerHeight = document.getElementById('header').offsetHeight;
+                const targetPosition = section.offsetTop - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // ========================================
+        // HEADER SCROLL EFFECT
+        // ========================================
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ========================================
+        // COUNTDOWN PROMOÇÕES
+        // ========================================
+        function updateCountdown() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            
+            const diff = midnight - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const countdownText = `⏰ ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Atualizar todos os countdowns
+            ['seg', 'qua', 'sex', 'fds'].forEach(day => {
+                const elem = document.getElementById(`countdown-${day}`);
+                if (elem) {
+                    elem.textContent = countdownText;
+                }
+            });
+        }
+
+        // Atualizar countdown a cada segundo
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ========================================
+        // SCROLL ANIMATIONS
+        // ========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animação
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.product-card, .combo-card, .promo-card, .drink-card');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // ========================================
+        // FORMATAÇÃO DE INPUTS
+        // ========================================
+        // Formatar telefone
+        document.getElementById('telefone')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            
+            if (value.length > 6) {
+                value = value.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+            }
+            
+            e.target.value = value;
+        });
+
+        // Formatar CEP
+        document.getElementById('cep')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 8) value = value.slice(0, 8);
+            
+            if (value.length > 5) {
+                value = value.replace(/(\d{5})(\d{0,3})/, '$1-$2');
+            }
+            
+            e.target.value = value;
+        });
+
+        // Formatar número do cartão
+        document.getElementById('card-number')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 16) value = value.slice(0, 16);
+            
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = value;
+        });
+
+        // Formatar validade do cartão
+        document.getElementById('card-expiry')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 4) value = value.slice(0, 4);
+            
+            if (value.length >= 2) {
+                value = value.replace(/(\d{2})(\d{0,2})/, '$1/$2');
+            }
+            
+            e.target.value = value;
+        });
+
+        // ========================================
+        // CARREGAR CARRINHO DO LOCALSTORAGE
+        // ========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedCart = localStorage.getItem('brutalBurgerCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCart();
+            }
+        });
+
+        // ========================================
+        // FECHAR MODAL AO CLICAR FORA
+        // ========================================
+        document.getElementById('checkout-modal')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCheckout();
+            }
+        });
+
+        // Fechar carrinho ao clicar fora (opcional)
+        document.addEventListener('click', function(e) {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const cartIcon = document.querySelector('.cart-icon');
+            
+            if (!cartSidebar.contains(e.target) && !cartIcon.contains(e.target) && cartSidebar.classList.contains('active')) {
+                // Descomentar para fechar ao clicar fora
+                // toggleCart();
+            }
+        });
+    </script>
+
+</body>
+</html>
